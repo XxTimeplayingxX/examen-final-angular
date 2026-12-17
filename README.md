@@ -1,6 +1,12 @@
 # VMT Store | Examen final Angular
 17 de diciembre de 2026 — Bootcamp Viamatica
 
+## Prototipo visual desplegado
+
+[**Abrir VMT Store — aplicación de referencia**](https://vmt-store-machete.ai.studio/)
+
+Utiliza este prototipo para conocer el resultado visual esperado, explorar las pantallas y reconocer componentes reutilizables. Es una referencia de interfaz con datos simulados; tu entrega debe implementar la lógica en Angular y consumir los datos reales de Supabase. No se exige reproducir exactamente el diseño ni copiar el código del prototipo.
+
 ## Objetivo
 Completar una tienda administrativa en Angular a partir de HTML y CSS. El código TypeScript, bindings, servicios y lógica son responsabilidad del estudiante. No se evalúa diseño gráfico.
 
