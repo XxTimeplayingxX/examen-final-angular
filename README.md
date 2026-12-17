@@ -18,3 +18,13 @@ Tablas: exam_products, exam_categories, exam_sellers, exam_customers. Son de sol
 Imágenes: bucket exam-products, ruta pública /storage/v1/object/public/exam-products/{image_path}. Si no hay imagen, muestra un marcador.
 ## Entrega
 Repositorio individual, instrucciones de ejecución y formulario de reflexión. Consulta [guía](docs/EXAMEN.md) y [contrato](docs/API.md). Las pistas se liberan desde el servidor cada 30 minutos tras el inicio oficial.
+
+## Empieza aquí
+1. [Enunciado y rúbrica](docs/EXAMEN.md)
+2. [Colección Postman e instrucciones](postman/README.md)
+3. [Requisitos y pruebas de cada pantalla](docs/PANTALLAS.md)
+4. [Maquetas HTML/CSS](assets/)
+5. [Checklist de entrega](docs/CHECKLIST.md)
+6. [Formulario de reflexión](docs/ENTREGA.md)
+
+Orden sugerido (120 minutos): Postman 15 min, login 15, productos 25, detalle 15, personas y catálogos 15, modal e interceptor 20, entrega 15. El profesor confirmará la duración y el horario. Los ejercicios opcionales no reemplazan los requisitos básicos.

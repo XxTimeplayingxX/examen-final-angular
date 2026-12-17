@@ -1,7 +1,18 @@
-# modal
+# Modal nuevo producto
 
-Objetivo: convertir la maqueta estática en un componente Angular funcional.
+**Ubicación:** Dentro de /productos
 
-Conceptos a investigar: ng-content, FormGroup, validaciones y eventos.
+## Resultado esperado
+Nombre, categoría, precio, stock, descripción, Guardar y Cancelar.
 
-Consulta docs/EXAMEN.md para criterios de aceptación. No se proporciona TypeScript ni solución. Las pistas adicionales estarán disponibles desde el portal según el horario del examen.
+## Requisitos de implementación
+Abrir/cerrar modal reutilizable; nombre y categoría requeridos; precio >=0, stock entero >=0; mostrar errores después de touched o intento; deshabilitar Guardar inválido; simular alta local sin escribir en Supabase.
+
+## Pruebas de aceptación
+Abrir no muestra todos los errores; valores inválidos impiden guardar; guardar válido agrega tarjeta local; cancelar no cambia lista.
+
+## Conceptos a aplicar
+ng-content, FormGroup, FormControl, Validators, touched, eventos.
+
+## Entregable
+Componente Angular funcional con HTML, CSS y TypeScript propio. Incluye el código en tu repositorio individual y demuestra las pruebas durante la revisión. No se entrega solución TypeScript. Consulta la rúbrica general; los criterios por pantalla no son notas adicionales.
