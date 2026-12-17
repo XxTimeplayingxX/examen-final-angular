@@ -82,3 +82,6 @@ Centralizar apikey y Authorization con JWT vigente únicamente hacia el origen d
 
 ## Navegación
 Menú con Productos, Clientes, Vendedores y Configuración; cierre de sesión. Proteger rutas mediante guard es una extensión opcional.
+
+## Navbar y composición de pantallas
+Los assets son fragmentos HTML de componentes, no documentos completos. Integrar el [Navbar reutilizable](../assets/navbar/README.md) una sola vez en el layout interno, sin repetirlo en cada pantalla. Login no muestra navbar. Los estilos globales se cargan una sola vez. La navegación, el cierre de sesión y la composición de componentes son responsabilidad del estudiante.

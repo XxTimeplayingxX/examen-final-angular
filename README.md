@@ -28,3 +28,6 @@ Repositorio individual, instrucciones de ejecución y formulario de reflexión. 
 6. [Formulario de reflexión](docs/ENTREGA.md)
 
 Orden sugerido (120 minutos): Postman 15 min, login 15, productos 25, detalle 15, personas y catálogos 15, modal e interceptor 20, entrega 15. El profesor confirmará la duración y el horario. Los ejercicios opcionales no reemplazan los requisitos básicos.
+
+## Navbar y composición de pantallas
+Los assets son fragmentos HTML de componentes, no documentos completos. Integrar el [Navbar reutilizable](assets/navbar/README.md) una sola vez en el layout interno, sin repetirlo en cada pantalla. Login no muestra navbar. Los estilos globales se cargan una sola vez. La navegación, el cierre de sesión y la composición de componentes son responsabilidad del estudiante.
