@@ -16,3 +16,7 @@ Interfaces, HttpClient, subscribe (next/error), @for, @if, ngModel, property/eve
 
 ## Entregable
 Componente Angular funcional con HTML, CSS y TypeScript propio. Incluye el código en tu repositorio individual y demuestra las pruebas durante la revisión. No se entrega solución TypeScript. Consulta la rúbrica general; los criterios por pantalla no son notas adicionales.
+
+## Maqueta visual actualizada
+El template incluye ejemplos estáticos para mostrar la distribución y estados. Reemplaza las tarjetas/filas repetidas por una representación dinámica de los registros de Supabase. Conserva las clases vmt-* de styles.css global. No uses los valores estáticos como datos de negocio.
+El elemento img está oculto inicialmente como marcador: el estudiante debe enlazar la URL real, mostrar la imagen cuando exista y ocultar el placeholder. El botón deshabilitado y las variantes de badge son ejemplos visuales, no lógica.

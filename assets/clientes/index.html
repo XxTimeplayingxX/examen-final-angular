@@ -1,20 +1,9 @@
-<h1>Clientes</h1>
-<input placeholder="Buscar cliente">
-<table>
-<thead>
-<tr>
-<th>Nombre</th>
-<th>Correo</th>
-<th>Teléfono</th>
-<th>Estado</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Cliente</td>
-<td>Correo</td>
-<td>Teléfono</td>
-<td>Estado</td>
-</tr>
-</tbody>
-</table>
+<section class="vmt-page" aria-label="Clientes">
+  <h1 class="vmt-page-title">Clientes</h1>
+  <div class="vmt-toolbar"><label class="vmt-search"><span aria-hidden="true">⌕</span><input type="search" aria-label="Buscar cliente por nombre" placeholder="Buscar cliente por nombre"></label><div class="vmt-toolbar-end"><span><strong>2</strong> activos <span class="vmt-dot">·</span> <strong>1</strong> inactivo</span></div></div>
+  <div class="vmt-table-wrap"><table class="vmt-table"><thead><tr><th>Nombre</th><th>Correo electrónico</th><th>Teléfono</th><th class="vmt-status-cell">Estado</th></tr></thead><tbody>
+<tr><td class="vmt-person-name">Carlos Demo</td><td class="vmt-email">carlos@example.invalid</td><td>0990000011</td><td class="vmt-status-cell"><span class="vmt-badge vmt-badge--active"><span aria-hidden="true">✓</span> Activo</span></td></tr>
+<tr><td class="vmt-person-name">Sofía Demo</td><td class="vmt-email">sofia@example.invalid</td><td>0990000012</td><td class="vmt-status-cell"><span class="vmt-badge vmt-badge--active"><span aria-hidden="true">✓</span> Activo</span></td></tr>
+<tr class="vmt-is-inactive"><td class="vmt-person-name">Pedro Demo</td><td class="vmt-email">pedro@example.invalid</td><td>0990000013</td><td class="vmt-status-cell"><span class="vmt-badge vmt-badge--inactive"><span aria-hidden="true">Ⅱ</span> Inactivo</span></td></tr>
+  </tbody></table></div>
+</section>
