@@ -2,7 +2,8 @@
   "info": {
     "name": "VMT Store | Examen final Angular",
     "description": "Completa variables con los datos asignados. Nunca exportes credenciales ni tokens.",
-    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_postman_id": "b4df88a4-2ee1-48a5-98df-76a570835fbb"
   },
   "variable": [
     {
@@ -54,7 +55,23 @@
                 "value": "application/json"
               }
             ],
-            "url": "{{supabase_url}}/auth/v1/token?grant_type=password",
+            "url": {
+              "raw": "{{supabase_url}}/auth/v1/token?grant_type=password",
+              "host": [
+                "{{supabase_url}}"
+              ],
+              "path": [
+                "auth",
+                "v1",
+                "token"
+              ],
+              "query": [
+                {
+                  "key": "grant_type",
+                  "value": "password"
+                }
+              ]
+            },
             "body": {
               "mode": "raw",
               "raw": "{\"email\":\"{{email}}\",\"password\":\"{{password}}\"}",
@@ -63,6 +80,9 @@
                   "language": "json"
                 }
               }
+            },
+            "auth": {
+              "type": "noauth"
             }
           },
           "event": [
@@ -78,7 +98,8 @@
                 ]
               }
             }
-          ]
+          ],
+          "response": []
         },
         {
           "name": "Usuario actual",
@@ -94,8 +115,22 @@
                 "value": "Bearer {{access_token}}"
               }
             ],
-            "url": "{{supabase_url}}/auth/v1/user"
-          }
+            "url": {
+              "raw": "{{supabase_url}}/auth/v1/user",
+              "host": [
+                "{{supabase_url}}"
+              ],
+              "path": [
+                "auth",
+                "v1",
+                "user"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
         },
         {
           "name": "Cerrar sesión",
@@ -111,7 +146,20 @@
                 "value": "Bearer {{access_token}}"
               }
             ],
-            "url": "{{supabase_url}}/auth/v1/logout"
+            "url": {
+              "raw": "{{supabase_url}}/auth/v1/logout",
+              "host": [
+                "{{supabase_url}}"
+              ],
+              "path": [
+                "auth",
+                "v1",
+                "logout"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
           },
           "event": [
             {
@@ -123,7 +171,8 @@
                 ]
               }
             }
-          ]
+          ],
+          "response": []
         }
       ]
     },
@@ -144,8 +193,32 @@
                 "value": "Bearer {{access_token}}"
               }
             ],
-            "url": "{{supabase_url}}/rest/v1/exam_products?select=*&order=id.asc"
-          }
+            "url": {
+              "raw": "{{supabase_url}}/rest/v1/exam_products?select=*&order=id.asc",
+              "host": [
+                "{{supabase_url}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "exam_products"
+              ],
+              "query": [
+                {
+                  "key": "select",
+                  "value": "*"
+                },
+                {
+                  "key": "order",
+                  "value": "id.asc"
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
         },
         {
           "name": "Producto por ID",
@@ -161,8 +234,32 @@
                 "value": "Bearer {{access_token}}"
               }
             ],
-            "url": "{{supabase_url}}/rest/v1/exam_products?select=*&id=eq.{{product_id}}"
-          }
+            "url": {
+              "raw": "{{supabase_url}}/rest/v1/exam_products?select=*&id=eq.{{product_id}}",
+              "host": [
+                "{{supabase_url}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "exam_products"
+              ],
+              "query": [
+                {
+                  "key": "select",
+                  "value": "*"
+                },
+                {
+                  "key": "id",
+                  "value": "eq.{{product_id}}"
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
         },
         {
           "name": "Productos activos",
@@ -178,8 +275,32 @@
                 "value": "Bearer {{access_token}}"
               }
             ],
-            "url": "{{supabase_url}}/rest/v1/exam_products?select=*&active=eq.true"
-          }
+            "url": {
+              "raw": "{{supabase_url}}/rest/v1/exam_products?select=*&active=eq.true",
+              "host": [
+                "{{supabase_url}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "exam_products"
+              ],
+              "query": [
+                {
+                  "key": "select",
+                  "value": "*"
+                },
+                {
+                  "key": "active",
+                  "value": "eq.true"
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
         },
         {
           "name": "Productos con categoría",
@@ -195,8 +316,32 @@
                 "value": "Bearer {{access_token}}"
               }
             ],
-            "url": "{{supabase_url}}/rest/v1/exam_products?select=*,exam_categories(id,name)&order=id.asc"
-          }
+            "url": {
+              "raw": "{{supabase_url}}/rest/v1/exam_products?select=*,exam_categories(id,name)&order=id.asc",
+              "host": [
+                "{{supabase_url}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "exam_products"
+              ],
+              "query": [
+                {
+                  "key": "select",
+                  "value": "*,exam_categories(id,name)"
+                },
+                {
+                  "key": "order",
+                  "value": "id.asc"
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
         }
       ]
     },
@@ -217,8 +362,32 @@
                 "value": "Bearer {{access_token}}"
               }
             ],
-            "url": "{{supabase_url}}/rest/v1/exam_categories?select=*&order=id.asc"
-          }
+            "url": {
+              "raw": "{{supabase_url}}/rest/v1/exam_categories?select=*&order=id.asc",
+              "host": [
+                "{{supabase_url}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "exam_categories"
+              ],
+              "query": [
+                {
+                  "key": "select",
+                  "value": "*"
+                },
+                {
+                  "key": "order",
+                  "value": "id.asc"
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
         },
         {
           "name": "Clientes",
@@ -234,8 +403,32 @@
                 "value": "Bearer {{access_token}}"
               }
             ],
-            "url": "{{supabase_url}}/rest/v1/exam_customers?select=*&order=id.asc"
-          }
+            "url": {
+              "raw": "{{supabase_url}}/rest/v1/exam_customers?select=*&order=id.asc",
+              "host": [
+                "{{supabase_url}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "exam_customers"
+              ],
+              "query": [
+                {
+                  "key": "select",
+                  "value": "*"
+                },
+                {
+                  "key": "order",
+                  "value": "id.asc"
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
         },
         {
           "name": "Vendedores",
@@ -251,8 +444,32 @@
                 "value": "Bearer {{access_token}}"
               }
             ],
-            "url": "{{supabase_url}}/rest/v1/exam_sellers?select=*&order=id.asc"
-          }
+            "url": {
+              "raw": "{{supabase_url}}/rest/v1/exam_sellers?select=*&order=id.asc",
+              "host": [
+                "{{supabase_url}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "exam_sellers"
+              ],
+              "query": [
+                {
+                  "key": "select",
+                  "value": "*"
+                },
+                {
+                  "key": "order",
+                  "value": "id.asc"
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
         }
       ]
     }
