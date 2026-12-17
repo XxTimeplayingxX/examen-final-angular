@@ -35,6 +35,41 @@
       "key": "product_id",
       "value": "1",
       "type": "string"
+    },
+    {
+      "key": "user_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "image_filename",
+      "value": "producto.png",
+      "type": "string"
+    },
+    {
+      "key": "image_content_type",
+      "value": "image/png",
+      "type": "string"
+    },
+    {
+      "key": "image_path",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "image_url",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "created_product_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "category_id",
+      "value": "1",
+      "type": "string"
     }
   ],
   "item": [
@@ -94,7 +129,8 @@
                   "if (pm.response.code === 200) {",
                   "  const data = pm.response.json();",
                   "  pm.collectionVariables.set('access_token', data.access_token);",
-                  "} else { pm.collectionVariables.unset('access_token'); }"
+                  "  pm.collectionVariables.set('user_id', data.user.id);",
+                  "} else { pm.collectionVariables.unset('access_token'); pm.collectionVariables.unset('user_id'); }"
                 ]
               }
             }
@@ -167,7 +203,8 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "if (pm.response.code >= 200 && pm.response.code < 300) pm.collectionVariables.unset('access_token');"
+                  "if (pm.response.code >= 200 && pm.response.code < 300) pm.collectionVariables.unset('access_token');",
+                  "if (pm.response.code >= 200 && pm.response.code < 300) pm.collectionVariables.unset('user_id');"
                 ]
               }
             }
@@ -468,6 +505,205 @@
             "auth": {
               "type": "noauth"
             }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Crear producto e imagen",
+      "item": [
+        {
+          "name": "1. Subir imagen al bucket",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{supabase_key}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "{{image_content_type}}"
+              },
+              {
+                "key": "x-upsert",
+                "value": "false"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "url": {
+              "raw": "{{supabase_url}}/storage/v1/object/exam-products/students/{{user_id}}/{{image_filename}}",
+              "host": [
+                "{{supabase_url}}"
+              ],
+              "path": [
+                "storage",
+                "v1",
+                "object",
+                "exam-products",
+                "students",
+                "{{user_id}}",
+                "{{image_filename}}"
+              ]
+            },
+            "body": {
+              "mode": "file",
+              "file": {
+                "src": ""
+              }
+            },
+            "description": "Selecciona un archivo local en Body > binary. Usa un nombre único sin espacios y extensión en minúscula. Ajusta image_content_type al formato."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300) {",
+                  " const path = 'students/' + pm.collectionVariables.get('user_id') + '/' + pm.collectionVariables.get('image_filename');",
+                  " pm.collectionVariables.set('image_path', path);",
+                  " pm.collectionVariables.set('image_url', pm.collectionVariables.get('supabase_url') + '/storage/v1/object/public/exam-products/' + path);",
+                  "} else { pm.collectionVariables.unset('image_path'); pm.collectionVariables.unset('image_url'); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "2. Ver imagen pública",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            },
+            "url": {
+              "raw": "{{supabase_url}}/storage/v1/object/public/exam-products/{{image_path}}",
+              "host": [
+                "{{supabase_url}}"
+              ],
+              "path": [
+                "storage",
+                "v1",
+                "object",
+                "public",
+                "exam-products",
+                "{{image_path}}"
+              ]
+            },
+            "description": "Comprueba que la imagen se abre. El bucket es público para lectura."
+          },
+          "response": []
+        },
+        {
+          "name": "3. Crear producto",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{supabase_key}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Prefer",
+                "value": "return=representation"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "url": {
+              "raw": "{{supabase_url}}/rest/v1/exam_products",
+              "host": [
+                "{{supabase_url}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "exam_products"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"category_id\": {{category_id}},\n  \"name\": \"Producto de prueba\",\n  \"description\": \"Creado durante el examen\",\n  \"price\": 25.50,\n  \"stock\": 3,\n  \"image_path\": \"{{image_path}}\",\n  \"active\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Ejecuta solo después de subir la imagen. El servidor genera created_by e image_url. No los envíes."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Producto creado', () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) { const row = pm.response.json()[0]; pm.collectionVariables.set('created_product_id', row.id); pm.collectionVariables.set('image_url', row.image_url); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "4. Consultar producto creado",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{supabase_key}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "url": {
+              "raw": "{{supabase_url}}/rest/v1/exam_products?id=eq.{{created_product_id}}&select=*",
+              "host": [
+                "{{supabase_url}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "exam_products"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "eq.{{created_product_id}}"
+                },
+                {
+                  "key": "select",
+                  "value": "*"
+                }
+              ]
+            },
+            "description": "Verifica la URL y los datos persistidos."
           },
           "response": []
         }

@@ -15,7 +15,7 @@ Completar una tienda administrativa en Angular a partir de HTML y CSS. El códig
 - Productos: imagen, nombre, categoría, precio, stock, estado, búsqueda y detalle por ID.
 - Vendedores y clientes: nombre, correo, teléfono, estado, filtro y listado.
 - Configuración: catálogo de categorías, listado y filtro por estado.
-- Modal reutilizable: formulario de producto con validación; simulación local de guardado, sin alterar los datos compartidos.
+- Modal reutilizable: formulario de producto con validación; creación real aislada por usuario según la nueva guía.
 
 ## API
 Proyecto: https://jqazfuxqyzodeafmjhgx.supabase.co
@@ -37,3 +37,6 @@ Orden sugerido (120 minutos): Postman 15 min, login 15, productos 25, detalle 15
 
 ## Navbar y composición de pantallas
 Los assets son fragmentos HTML de componentes, no documentos completos. Integrar el [Navbar reutilizable](assets/navbar/README.md) una sola vez en el layout interno, sin repetirlo en cada pantalla. Login no muestra navbar. Los estilos globales se cargan una sola vez. La navegación, el cierre de sesión y la composición de componentes son responsabilidad del estudiante.
+
+## Actualización: creación real de productos
+La actividad de modal ahora permite subir una imagen y crear un producto propio en Supabase. Los datos originales siguen protegidos y cada alumno ve sus productos más los originales. Los requisitos anteriores de simulación local quedan sustituidos por este flujo. Ver [guía actualizada](docs/CREAR_PRODUCTO.md). La colección incluye cuatro peticiones nuevas; la clave publicable está preconfigurada. No cambia la rúbrica de 100 puntos.

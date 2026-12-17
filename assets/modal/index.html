@@ -1,19 +1,15 @@
-<h1>Modal de producto</h1>
-<section class="card" role="dialog" aria-label="Nuevo producto">
-<h2>Nuevo producto</h2>
-<form>
-<label>Nombre<input>
-</label>
-<label>Categoría<select>
-<option>Seleccionar</option>
-</select>
-</label>
-<label>Precio<input type="number" min="0">
-</label>
-<label>Stock<input type="number" min="0">
-</label>
-<label>Descripción<input>
-</label>
-<button type="button">Guardar</button> <button type="button">Cancelar</button>
-</form>
+<section class="vmt-create-modal" role="dialog" aria-label="Nuevo producto">
+  <div class="vmt-create-head"><div><h2>Nuevo producto</h2><p>Completa los datos y revisa la vista previa.</p></div><button type="button" class="vmt-outline" aria-label="Cerrar">×</button></div>
+  <div class="vmt-create-grid">
+    <form class="vmt-create-form">
+      <label>Nombre del producto *<input type="text" placeholder="Ej. Cámara web"></label>
+      <label>Categoría *<select><option value="">Seleccionar categoría</option></select></label>
+      <div class="vmt-create-fields"><label>Precio *<input type="number" min="0" step="0.01" placeholder="0.00"></label><label>Stock *<input type="number" min="0" step="1" placeholder="0"></label></div>
+      <label>Descripción<textarea rows="3" placeholder="Descripción del producto"></textarea></label>
+      <label class="vmt-upload"><strong>Seleccionar imagen *</strong><span>PNG, JPEG o WebP · máximo 5 MiB</span><input type="file" accept="image/png,image/jpeg,image/webp"></label>
+      <div class="vmt-upload-status" role="status">Estado de carga de imagen</div>
+      <label class="vmt-check"><input type="checkbox" checked> Producto activo</label>
+    </form>
+    <aside class="vmt-preview"><h3>Vista previa del producto</h3><article class="vmt-product-card"><div class="vmt-product-image"><img alt="Vista previa" hidden><span class="vmt-image-placeholder">Imagen seleccionada</span></div><div class="vmt-product-body"><div class="vmt-card-top"><span class="vmt-meta">Categoría</span><span class="vmt-badge vmt-badge--active">Activo</span></div><h2>Nombre del producto</h2><div class="vmt-product-stats"><div><span class="vmt-meta">Precio</span><strong class="vmt-price">$0.00</strong></div><div class="vmt-stock"><span class="vmt-meta">Disponibilidad</span><span>0 unidades</span></div></div></div></article><h3>Datos a enviar</h3><pre class="vmt-payload">Vista previa de los campos del formulario</pre></aside>
+  </div><div class="vmt-create-footer"><button type="button" class="vmt-outline">Cancelar</button><button type="button" class="vmt-primary">Guardar producto</button></div>
 </section>

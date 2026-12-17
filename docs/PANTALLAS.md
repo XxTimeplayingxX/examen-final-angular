@@ -69,7 +69,7 @@
 ## Modal nuevo producto — Dentro de /productos
 **Datos:** Nombre, categoría, precio, stock, descripción, Guardar y Cancelar.
 
-**Requisitos:** Abrir/cerrar modal reutilizable; nombre y categoría requeridos; precio >=0, stock entero >=0; mostrar errores después de touched o intento; deshabilitar Guardar inválido; simular alta local sin escribir en Supabase.
+**Requisitos:** Abrir/cerrar modal reutilizable; nombre y categoría requeridos; precio >=0, stock entero >=0; mostrar errores después de touched o intento; deshabilitar Guardar inválido; creación real aislada por usuario según la nueva guía.
 
 **Pruebas:** Abrir no muestra todos los errores; valores inválidos impiden guardar; guardar válido agrega tarjeta local; cancelar no cambia lista.
 
@@ -85,3 +85,6 @@ Menú con Productos, Clientes, Vendedores y Configuración; cierre de sesión. P
 
 ## Navbar y composición de pantallas
 Los assets son fragmentos HTML de componentes, no documentos completos. Integrar el [Navbar reutilizable](../assets/navbar/README.md) una sola vez en el layout interno, sin repetirlo en cada pantalla. Login no muestra navbar. Los estilos globales se cargan una sola vez. La navegación, el cierre de sesión y la composición de componentes son responsabilidad del estudiante.
+
+## Actualización: creación real de productos
+La actividad de modal ahora permite subir una imagen y crear un producto propio en Supabase. Los datos originales siguen protegidos y cada alumno ve sus productos más los originales. Los requisitos anteriores de simulación local quedan sustituidos por este flujo. Ver [guía actualizada](CREAR_PRODUCTO.md). La colección incluye cuatro peticiones nuevas; la clave publicable está preconfigurada. No cambia la rúbrica de 100 puntos.

@@ -8,7 +8,7 @@ Se permite consultar apuntes, documentación y utilizar IA declarando su uso. Ca
 3. Detalle: ruta con ID, obtener registro correspondiente, regresar al listado; manejar ID inexistente.
 4. Clientes y vendedores: consumir datos, filtrar por nombre y mostrar estado.
 5. Configuración: listar categorías y filtrar por estado.
-6. Modal: componente reutilizable con ng-content, FormGroup y FormControl; nombre requerido, precio y stock no negativos; mostrar errores tras touched o intento de envío; simular guardado local.
+6. Modal: componente reutilizable con ng-content, FormGroup y FormControl; nombre requerido, precio y stock no negativos; mostrar errores tras touched o intento de envío; creación real aislada por usuario según la nueva guía.
 7. Interceptor: adjuntar encabezados requeridos solo a solicitudes del proyecto Supabase; preservar otros destinos; manejar errores de servicio.
 ## Rúbrica
 | Criterio | Puntos |
@@ -23,3 +23,5 @@ Se permite consultar apuntes, documentación y utilizar IA declarando su uso. Ca
 Para cada criterio: completo y explicado 100%; funcional parcial 50%; ausente 0%. El profesor puede asignar valores intermedios según evidencia. Las pistas no descuentan puntos. Extensión opcional: ordenar, reutilizar tarjeta con inputs y outputs, y limpiar suscripciones al destruir componente. No reemplaza requisitos básicos.
 ## Entrega
 Ver [formulario](ENTREGA.md).
+## Actualización: creación real de productos
+La actividad de modal ahora permite subir una imagen y crear un producto propio en Supabase. Los datos originales siguen protegidos y cada alumno ve sus productos más los originales. Los requisitos anteriores de simulación local quedan sustituidos por este flujo. Ver [guía actualizada](CREAR_PRODUCTO.md). La colección incluye cuatro peticiones nuevas; la clave publicable está preconfigurada. No cambia la rúbrica de 100 puntos.

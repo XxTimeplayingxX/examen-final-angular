@@ -57,9 +57,9 @@ Base: https://jqazfuxqyzodeafmjhgx.supabase.co
 - GET /rest/v1/exam_categories, /rest/v1/exam_customers, /rest/v1/exam_sellers.
 select elige columnas; eq compara igualdad; order ordena. Observar los tipos reales en las respuestas JSON antes de definir interfaces. apikey identifica el proyecto; Authorization Bearer contiene el JWT de sesión. Nunca usar service_role ni publicar contraseñas.
 ## Storage
-Bucket público exam-products; JPEG, PNG y WebP, hasta 5 MiB. image_path guarda la ruta del objeto, no el binario. URL pública: https://jqazfuxqyzodeafmjhgx.supabase.co/storage/v1/object/public/exam-products/{image_path}. Si es null o falla la imagen, mostrar un marcador. Actualmente el bucket está vacío y las imágenes no están asociadas. La subida real es una investigación adicional pendiente de permisos; no intentar escribir sin autorización. Investigar File, MIME, FormData y previsualización.
+Bucket público exam-products; JPEG, PNG y WebP, hasta 5 MiB. image_path guarda la ruta del objeto, no el binario. URL pública: https://jqazfuxqyzodeafmjhgx.supabase.co/storage/v1/object/public/exam-products/{image_path}. Si es null o falla la imagen, mostrar un marcador. Actualmente el bucket está vacío y las imágenes no están asociadas. creación real aislada por usuario según la nueva guía Investigar File, MIME, FormData y previsualización.
 ## Seguridad
-Las tablas comerciales son de solo lectura para estudiantes autenticados. La creación de producto se simula localmente. RLS restringe las ayudas por horario y las entregas a su propietario; no desactivar RLS. 
+Las tablas comerciales son de solo lectura para estudiantes autenticados. creación real aislada por usuario según la nueva guía RLS restringe las ayudas por horario y las entregas a su propietario; no desactivar RLS. 
 ## Preguntas para la clase
 1. ¿Por qué existe category_id?
 2. ¿En qué se diferencian stock cero y active false?
@@ -72,3 +72,6 @@ Las tablas comerciales son de solo lectura para estudiantes autenticados. La cre
 - https://supabase.com/docs/guides/storage
 - https://supabase.com/docs/guides/auth
 No se incluyen soluciones Angular.
+
+## Actualización: creación real de productos
+La actividad de modal ahora permite subir una imagen y crear un producto propio en Supabase. Los datos originales siguen protegidos y cada alumno ve sus productos más los originales. Los requisitos anteriores de simulación local quedan sustituidos por este flujo. Ver [guía actualizada](CREAR_PRODUCTO.md). La colección incluye cuatro peticiones nuevas; la clave publicable está preconfigurada. No cambia la rúbrica de 100 puntos.
